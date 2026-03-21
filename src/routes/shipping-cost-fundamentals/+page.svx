@@ -1,0 +1,94 @@
+---
+title: "Shipping Cost Fundamentals"
+description: "A practical playbook for understanding why your shipping bill looks the way it does and what to change to lower it. Covers pricing mechanics, surcharges, parcel vs freight, risk, and fulfillment context for shippers handling 50 to 20,000 shipments per month."
+---
+
+<script>
+import Callout from '$lib/components/Callout.svelte'
+</script>
+
+<svelte:head>
+  <title>Shipping Cost Fundamentals</title>
+  <meta name="description" content="A practical playbook for understanding why your shipping bill looks the way it does and what to change to lower it. Covers pricing mechanics, surcharges, parcel vs freight, risk, and fulfillment context for shippers handling 50 to 20,000 shipments per month." />
+</svelte:head>
+
+# Shipping Cost Fundamentals
+
+A practical playbook for understanding why your shipping bill looks the way it does — and what to change to lower it. This hub targets serious shippers handling **50 to 20,000 shipments monthly**, focusing on concrete pricing mechanics and everyday tradeoffs rather than theory. If you can read a carrier invoice and operate a scale, you have everything you need to start.
+
+<Callout type="info">
+Every section links to deeper pages with step-by-step audits, negotiation scripts, and worked examples. Start wherever your biggest pain point is — you do not need to read sequentially.
+</Callout>
+
+## What's in This Hub
+
+### Pricing Mechanics
+
+The building blocks that determine what you actually pay per package. Understanding these mechanics is the single highest-leverage activity for reducing shipping spend.
+
+- **Dimensional (DIM) weight** — how carriers charge for the space a box occupies, not just its physical weight, and why this is the most common source of overpayment.
+- **Zones** — distance-based pricing buckets and how small origin or destination changes cascade through your entire rate structure.
+- **Fuel surcharges** — the floating percentage that quietly inflates every invoice and how to model it into your landed cost.
+- **Carrier minimums** — floor rates that make light packages disproportionately expensive and how to consolidate around them.
+- **Invoice spikes** — diagnosing sudden cost jumps from GRI announcements, surcharge resets, and seasonal peak pricing.
+
+### Surcharges and Accessorials
+
+The line items that appear after the base rate and often escape scrutiny until they represent a significant portion of spend.
+
+- **Large-package and oversize fees** — thresholds vary by carrier and change annually; a box one inch over the limit can trigger a fee larger than the base rate.
+- **Residential delivery surcharges** — nearly universal for B2C shippers and increasingly applied to mixed-use addresses.
+- **Returns processing** — reverse logistics costs that are easy to overlook when forecasting margin.
+- **Surprise charge avoidance** — systematic approaches to catching address corrections, additional handling, and delivery-area surcharges before they hit the invoice.
+
+### Parcel vs Freight
+
+The decision boundary between small-package carriers and LTL or truckload services is not a fixed line — it shifts with volume, density, and lane.
+
+- **LTL and TL switching rules** — weight and cube thresholds where freight becomes cheaper than parcel, including the gray zone between 150 and 500 pounds.
+- **Pallet fundamentals** — how pallet dimensions, stacking, and freight class interact to determine cost.
+- **Freight classification impact** — why NMFC class matters more than weight for LTL pricing and how misclassification triggers reweighs and reclasses.
+
+### Risk and Insurance
+
+Protecting shipment value without overpaying for coverage you do not need.
+
+- **Declared value vs third-party insurance** — carrier liability limits, when to self-insure, and when third-party coverage is worth the premium.
+- **Signature requirements** — the cost of requiring signatures versus the cost of claims for high-value goods.
+- **Claims tradeoffs** — filing thresholds, documentation requirements, and the hidden labor cost of pursuing small claims.
+
+### Platform and Fulfillment Context
+
+The systems and partners you use to ship affect your rate structure as much as the packages themselves.
+
+- **Shipping platforms** — how multi-carrier platforms, rate shopping engines, and label aggregators influence net cost.
+- **Account types** — the difference between daily pickup accounts, retail counter rates, and platform-negotiated rates.
+- **3PL decision-making** — when outsourcing fulfillment changes your cost structure favorably and when it adds hidden layers of markup.
+
+---
+
+## Core Topics at a Glance
+
+| Topic | Why It Matters |
+| :--- | :--- |
+| **Dimensional weight** | Often the single biggest avoidable cost for lightweight, bulky boxes. A right-sized box can cut DIM charges by 20-40% with no carrier negotiation required. |
+| **Zones and transit** | Small zip-code changes can increase cost by 10-100% depending on service level. Zone optimization is free money for multi-origin shippers. |
+| **Accessorials** | A few charges per shipment can become a major line item quickly. Shippers routinely discover that accessorials represent 8-15% of total spend once they start tracking them. |
+| **Freight crossover** | Moving to LTL or TL can cut cost significantly but adds packaging complexity and lead-time tradeoffs that must be modeled before committing. |
+
+<Callout type="warning">
+Do not optimize in isolation. A DIM-weight fix that triggers a large-package surcharge, or a zone-skip that adds two transit days, may cost more than it saves. Always model changes against the full invoice, not a single line item.
+</Callout>
+
+## Where to Start
+
+Most shippers get the best return on time by working through these fundamentals in order:
+
+1. **Pull three months of invoices** and categorize spend by base rate, DIM uplift, fuel, accessorials, and other surcharges.
+2. **Identify the top three cost drivers** — for most operations, these will be DIM weight, zone distribution, and one or two accessorials.
+3. **Pick the highest-impact driver** and work through the corresponding page in this hub for step-by-step reduction tactics.
+4. **Measure the change** over a full billing cycle before moving to the next driver.
+
+<Callout type="info">
+Ready to dig deeper? Start with the pages below for practical steps and quick checks that typically pay for themselves within the first billing cycle.
+</Callout>

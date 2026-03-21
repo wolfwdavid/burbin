@@ -1,0 +1,275 @@
+---
+title: "RFP Templates and Scoring Matrix for Sourcing a 3PL"
+description: "A complete RFP structure and weighted scoring matrix for evaluating 3PL providers — including essential sections, price normalization methods, cross-functional evaluation, common pitfalls, and post-award contract linkage."
+---
+
+<script>
+import Callout from '$lib/components/Callout.svelte'
+</script>
+
+<svelte:head>
+  <title>RFP Templates and Scoring Matrix for Sourcing a 3PL</title>
+  <meta name="description" content="A complete RFP structure and weighted scoring matrix for evaluating 3PL providers — including essential sections, price normalization methods, cross-functional evaluation, common pitfalls, and post-award contract linkage." />
+</svelte:head>
+
+# RFP Templates and Scoring Matrix for Sourcing a 3PL
+
+A well-structured RFP paired with a weighted scoring matrix turns 3PL procurement from a relationship-driven guessing game into a defensible, data-backed decision. This page provides the essential RFP components, a scoring framework with recommended weights, and the process guardrails that prevent the most common evaluation errors.
+
+<Callout type="info">
+The RFP is not just a procurement document — it is the foundation for your contract. Every requirement you specify in the RFP becomes a clause you can negotiate into the service agreement. Vague RFPs produce vague contracts.
+</Callout>
+
+## Essential RFP Components
+
+Structure your RFP with these sections. Each section should be explicit enough that providers can respond with specifics rather than marketing language.
+
+### 1. Scope and Volumes
+
+Provide enough operational detail for providers to price accurately:
+
+- **Monthly order volume** — average and peak-week volume by SKU family, with 12-month history and projected growth
+- **SKU profile** — total active SKUs, dimensions and weights of representative items, storage requirements (ambient, temperature-controlled, hazmat)
+- **Order profile** — average units per order, percentage of single-item versus multi-item orders, percentage requiring kitting or special handling
+- **Seasonality** — monthly volume distribution showing peak periods and the magnitude of peak-to-trough swing
+- **Sample cost models** — provide two to three worked examples of representative orders with your current cost per order, so providers can benchmark their pricing
+
+<Callout type="warning">
+Underrepresenting your peak volume or SKU complexity in the RFP will produce quotes that look attractive but fail under real conditions. Providers price what you describe — if you describe a simpler operation than you actually run, you will pay for the difference in surcharges and rework.
+</Callout>
+
+### 2. Pricing Schedules
+
+Request pricing in a structured format that enables direct comparison:
+
+- **Multi-year rate tables** — request rates for Years 1, 2, and 3, with the annual escalation mechanism defined (CPI-linked, fixed percentage, or renegotiated)
+- **Line-item granularity** — every charge broken out individually: receiving, storage (by unit type), pick (first item and additional), pack, materials, kitting, returns, account fees, technology fees, carrier passthroughs
+- **Volume tiers** — rates at your current volume, 1.5x, and 2x volume to understand how pricing scales
+- **Peak surcharges** — any additional charges during defined peak periods, with specific dates and surcharge amounts
+- **Minimum commitments** — monthly minimums and the cost structure if you fall below them
+
+### 3. Service Levels and Credits
+
+Require measurable SLAs with specified remedies:
+
+- **Order accuracy** — target threshold (minimum 99.5%), measurement methodology, and reporting frequency
+- **On-time fulfillment** — orders picked, packed, and tendered to carrier by cutoff, measured daily
+- **Inventory accuracy** — cycle count frequency, full reconciliation schedule, and accuracy target (minimum 99%)
+- **Liquidated damages** — automatic service credits for SLA misses, specified as a percentage of monthly fees per metric missed, with a cumulative monthly cap
+- **Escalation procedures** — defined escalation path for SLA failures, with required response and resolution timelines
+
+### 4. Technology and Integration
+
+Assess the provider's systems and your ability to connect:
+
+- **API capabilities** — real-time inventory, order status, shipment tracking; request API documentation and sandbox access during evaluation
+- **EDI and SFTP** — supported transaction sets (940, 945, 943, 944, 856), file formats, and transmission schedules
+- **Integration lead times** — how long from contract signing to live API or EDI connection, including testing
+- **WMS platform** — which warehouse management system the provider uses, its configuration flexibility, and your visibility into it
+- **Security** — data handling practices, SOC 2 compliance status, encryption standards, and access controls
+
+### 5. Onboarding and Transition
+
+Understand the provider's implementation approach:
+
+- **Timeline** — detailed onboarding schedule from contract signing to first live shipment and full-volume operation
+- **Pilot volume** — proposed approach for ramping volume (percentage-based ramp, geographic phasing, SKU-family phasing)
+- **Acceptance criteria** — specific, measurable criteria that must be met before transitioning from pilot to full production
+- **Dedicated resources** — named implementation manager and their availability during onboarding
+- **Parallel operation** — willingness to run in parallel with your current operation during transition
+
+### 6. Additional Sections
+
+- **Insurance** — coverage types, limits, and claims procedures for inventory in the provider's custody
+- **Compliance** — relevant certifications (FDA, ISO, C-TPAT), regulatory experience, and audit history
+- **Financial statements** — audited financials or evidence of financial stability to assess counterparty risk
+- **References** — minimum three client references in similar industries or at similar scale, with permission to contact directly
+- **Contractual terms** — standard contract template, willingness to negotiate, term and renewal mechanics, termination provisions, data portability commitments
+
+## Scoring Matrix
+
+### Recommended Category Weights
+
+| Category | Weight Range | What It Measures |
+| :--- | :--- | :--- |
+| **Operations and SLAs** | 30-50% | Ability to meet your service requirements reliably |
+| **Price and TCO** | 25-40% | Total cost of ownership including all fees, surcharges, and hidden costs |
+| **Technology and Integration** | 10-20% | Systems capability, integration effort, and data access quality |
+| **Onboarding and Transition Risk** | 5-15% | Implementation complexity, timeline risk, and provider experience with transitions |
+| **Compliance and Financial Strength** | 5-10% | Regulatory readiness, financial stability, and counterparty risk |
+
+<Callout type="info">
+Set your weights before reviewing any proposals. Adjusting weights after seeing responses introduces bias toward whichever provider happens to be strong in an area you did not originally prioritize.
+</Callout>
+
+### Detailed Scoring Criteria
+
+#### Operations and SLAs (30-50%)
+
+| Sub-Criteria | Points | Scoring Guidance |
+| :--- | :--- | :--- |
+| Order accuracy commitment | 0-10 | 10 = commits to 99.7%+; 7 = 99.5%; 4 = 99%; 0 = no commitment |
+| On-time fulfillment commitment | 0-10 | 10 = 99%+; 7 = 98%; 4 = 95%; 0 = no commitment |
+| Inventory accuracy commitment | 0-10 | 10 = 99.5%+; 7 = 99%; 4 = 98%; 0 = no commitment |
+| Service credit structure | 0-10 | 10 = automatic credits with clear formula; 5 = credits available upon request; 0 = no credits |
+| Returns processing capability | 0-5 | 5 = full returns handling with inspection and restocking; 0 = no returns capability |
+| Geographic coverage | 0-5 | 5 = multi-node coverage matching your destination profile; 0 = single location misaligned with demand |
+
+#### Price and TCO (25-40%)
+
+| Sub-Criteria | Points | Scoring Guidance |
+| :--- | :--- | :--- |
+| Per-order cost (weighted average) | 0-15 | Normalized score (see price scoring method below) |
+| Storage cost competitiveness | 0-5 | Relative to other proposals and in-house benchmark |
+| Carrier rate competitiveness | 0-10 | Compare passthrough rates to your direct carrier rates |
+| Fee transparency | 0-5 | 5 = all charges enumerated; 0 = vague or open-ended surcharges |
+| Volume scaling economics | 0-5 | 5 = meaningful rate reductions at 1.5-2x volume; 0 = flat or increasing rates |
+| Minimum commitment risk | 0-5 | 5 = no minimums or minimums below your floor volume; 0 = minimums exceed your trough volume |
+
+#### Technology and Integration (10-20%)
+
+| Sub-Criteria | Points | Scoring Guidance |
+| :--- | :--- | :--- |
+| API maturity | 0-10 | 10 = documented REST API with sandbox; 5 = API available but limited documentation; 0 = no API |
+| EDI/SFTP capability | 0-5 | 5 = supports all required transaction sets; 0 = manual file exchange only |
+| Integration timeline | 0-5 | 5 = live connection within 4 weeks; 0 = 12+ weeks |
+| Data access and reporting | 0-5 | 5 = real-time dashboards plus raw data export; 0 = monthly PDF reports only |
+| Security and compliance | 0-5 | 5 = SOC 2 Type II certified; 3 = SOC 2 Type I; 0 = no formal certification |
+
+#### Onboarding and Transition Risk (5-15%)
+
+| Sub-Criteria | Points | Scoring Guidance |
+| :--- | :--- | :--- |
+| Implementation plan quality | 0-10 | 10 = detailed week-by-week plan with milestones; 0 = vague timeline |
+| Pilot approach | 0-5 | 5 = structured pilot with defined acceptance criteria; 0 = no pilot offered |
+| Transition experience | 0-5 | 5 = demonstrated experience transitioning similar clients; 0 = no relevant experience |
+| Dedicated resources | 0-5 | 5 = named implementation manager; 0 = shared/unnamed resources |
+
+#### Compliance and Financial Strength (5-10%)
+
+| Sub-Criteria | Points | Scoring Guidance |
+| :--- | :--- | :--- |
+| Financial stability | 0-5 | 5 = strong audited financials; 0 = unable or unwilling to provide |
+| Relevant certifications | 0-5 | 5 = all required certifications current; 0 = missing critical certifications |
+| Reference quality | 0-5 | 5 = strong references from similar-scale clients; 0 = no references or poor feedback |
+| Insurance coverage | 0-5 | 5 = coverage meets or exceeds your requirements; 0 = inadequate coverage |
+
+### Price Scoring Method
+
+Use a normalized inverse proportional method to convert dollar amounts into comparable scores:
+
+1. Calculate the weighted average cost per order for each provider using your order profiles
+2. Identify the lowest-cost provider's per-order cost as the baseline
+3. Score each provider: **Score = (Lowest Cost / Provider Cost) x Maximum Points**
+
+**Example:**
+
+| Provider | Cost Per Order | Calculation | Score (out of 15) |
+| :--- | :--- | :--- | :--- |
+| Provider A | $4.20 | $4.20 / $4.20 x 15 | 15.0 |
+| Provider B | $4.85 | $4.20 / $4.85 x 15 | 13.0 |
+| Provider C | $5.50 | $4.20 / $5.50 x 15 | 11.5 |
+
+This method preserves proportional cost differences rather than compressing them into arbitrary tiers.
+
+## Cross-Functional Evaluation Team
+
+Assemble an evaluation team that covers all dimensions of the decision. Single-function evaluations consistently produce regret.
+
+| Role | Evaluation Focus | Why They Matter |
+| :--- | :--- | :--- |
+| **Operations** | SLA feasibility, process compatibility, daily workflow impact | They will live with the provider's operational capabilities daily |
+| **IT** | Integration complexity, API quality, data security, timeline realism | They own the technical connection and ongoing data flow |
+| **Finance** | TCO accuracy, billing transparency, contract financial terms | They will reconcile invoices and report on fulfillment cost |
+| **Procurement** | Contract terms, negotiation leverage, compliance requirements | They ensure the agreement protects the organization |
+| **Business Owner** | Strategic fit, customer experience impact, growth compatibility | They own the customer relationship the 3PL's performance affects |
+
+<Callout type="info">
+Each evaluator should score independently before any group discussion. Averaging independent scores first, then discussing outliers, reduces groupthink and anchoring bias.
+</Callout>
+
+## Common Pitfalls
+
+### Overweighting Price
+
+Selecting the cheapest provider without adequate weight on operational capability produces the classic outcome: low rates with high error rates, SLA misses, and customer experience damage that costs more than the savings.
+
+**Guideline:** Price should not exceed 40% of total score weight. If your evaluation consistently selects the cheapest provider, your operational criteria are not discriminating enough.
+
+### Vague Scoring Definitions
+
+Scoring criteria like "good," "average," and "poor" without specific definitions produce inconsistent evaluations across team members.
+
+**Guideline:** Every score level should reference a specific, observable attribute. "5 = documented REST API with sandbox access available during evaluation" is scorable; "5 = strong technology" is not.
+
+### Inconsistent Proposal Scopes
+
+Providers interpret ambiguous RFPs differently, producing proposals that cannot be compared because they are answering different questions.
+
+**Guideline:** Provide structured response templates that force all providers to address every section in the same format. Include your order profile examples with explicit instructions to price against them.
+
+### Ignoring Accessorials in TCO
+
+Evaluators compare base fulfillment fees while ignoring carrier accessorials, surcharges, and account fees that can represent 15-25% of total cost.
+
+**Guideline:** Require all-in cost models that include every fee category. Run your actual shipment data through each provider's rate structure, including carrier passthroughs.
+
+### Unvalidated Onboarding Timelines
+
+Providers propose aggressive timelines to win the business, then miss them during implementation.
+
+**Guideline:** Ask for references specifically about onboarding experience. Include contractual penalties for onboarding delays that exceed the proposed timeline by more than 15 business days.
+
+## Post-Award: Linking RFP to Contract
+
+The RFP is not a separate document from the contract — it is the contract's foundation.
+
+### RFP-to-Contract Linkage
+
+- **Every SLA threshold in the RFP** becomes a contractual SLA with measurement methodology and automatic remedy
+- **Every pricing commitment** becomes a rate card exhibit with defined escalation mechanics
+- **Every technology commitment** becomes an integration schedule with acceptance criteria
+- **Every onboarding milestone** becomes a contractual timeline with defined consequences for delay
+
+### Pilot Provisions
+
+Build a 90-180 day pilot period into the contract:
+
+- Define pilot volume (typically 10-25% of total volume or a single geographic region)
+- Set pilot-specific acceptance criteria that must be met before scaling to full volume
+- Include a no-fault termination right during the pilot period if acceptance criteria are not met
+- Require the provider to maintain pilot-period staffing and attention levels through the transition to full volume
+
+### Invoice Audits
+
+Establish a structured audit cadence from day one:
+
+| Period | Audit Activity |
+| :--- | :--- |
+| **First 30 days** | 100% invoice review — compare every line item to the rate card and order records |
+| **Days 31-60** | 50% sample audit — verify a random sample of invoiced charges against source data |
+| **Days 61-90** | 25% sample audit — focus on charge types where discrepancies were found in earlier periods |
+| **Ongoing (quarterly)** | 5-10% stratified sample audit across all charge types, with full audit of any new charge categories |
+
+<Callout type="warning">
+Do not skip the 100% audit in the first 30 days. Billing errors that are not caught early become the provider's baseline expectation. It is significantly harder to recover overcharges retroactively than to correct them before the first invoice is paid.
+</Callout>
+
+## Timeline
+
+The full procurement cycle from RFP issuance to operational launch typically spans 16-24 weeks:
+
+| Phase | Duration | Key Activities |
+| :--- | :--- | :--- |
+| **RFP Development** | 2-3 weeks | Finalize requirements, build scoring matrix, set category weights |
+| **RFP Distribution and Response** | 3-4 weeks | Issue to 4-6 qualified providers, hold Q&A sessions, collect proposals |
+| **Evaluation and Shortlist** | 2-3 weeks | Independent scoring, team calibration, shortlist to 2-3 finalists |
+| **Site Visits and Diligence** | 1-2 weeks | Tour finalist facilities, check references, validate technology claims |
+| **Negotiation and Award** | 2-3 weeks | Negotiate contract terms using RFP commitments as baseline, execute agreement |
+| **Onboarding** | 8-12 weeks | Integration build, test shipments, pilot volume, acceptance testing, full-volume ramp |
+
+**Total: 8-12 weeks RFP-to-award + 8-12 weeks onboarding**
+
+<Callout type="info">
+Compressing the evaluation timeline below 6 weeks typically produces worse outcomes. The cost of spending an extra 2-3 weeks on thorough evaluation is negligible compared to the cost of selecting the wrong provider and transitioning again 12 months later.
+</Callout>

@@ -1,0 +1,191 @@
+---
+title: "3PL Contract Clauses and SLA Language Every Shipper Should Use"
+description: "Essential contract clauses, SLA thresholds, audit rights, liability terms, and the five critical traps to avoid when negotiating a 3PL agreement. Includes specific language recommendations for order accuracy, inventory management, data access, and service credits."
+---
+
+<script>
+import Callout from '$lib/components/Callout.svelte'
+</script>
+
+<svelte:head>
+  <title>3PL Contract Clauses and SLA Language Every Shipper Should Use</title>
+  <meta name="description" content="Essential contract clauses, SLA thresholds, audit rights, liability terms, and the five critical traps to avoid when negotiating a 3PL agreement. Includes specific language recommendations for order accuracy, inventory management, data access, and service credits." />
+</svelte:head>
+
+# 3PL Contract Clauses and SLA Language Every Shipper Should Use
+
+The language in your 3PL contract directly determines which operational failures cost you money and which cost the provider. Vague SLAs, weak remedies, and missing data clauses shift risk onto the shipper by default. This page provides the specific clauses, thresholds, and language patterns that protect your interests — drawn from real agreements and the operational failures they were written to prevent.
+
+<Callout type="warning">
+A contract without measurable SLAs and automatic remedies is a handshake agreement with a billing department attached. Every commitment that is not tied to a number, a measurement method, and a consequence is unenforceable.
+</Callout>
+
+## Essential SLA Thresholds
+
+These are the minimum performance commitments you should require. Adjust thresholds based on your product value, customer expectations, and the provider's track record — but do not accept anything below these floors.
+
+### Order Accuracy
+
+**Target: 99.5% or higher**
+
+Order accuracy measures the percentage of orders shipped with the correct items, correct quantities, and correct packaging. It is the single most visible SLA to your customers.
+
+**Recommended language:**
+
+> "Provider shall maintain an Order Accuracy Rate of no less than 99.5%, measured monthly. Order Accuracy Rate is defined as the number of orders shipped without error (correct SKU, correct quantity, correct packaging, correct shipping label) divided by total orders shipped, expressed as a percentage. Errors include but are not limited to: wrong item, wrong quantity, missing item, damaged packaging caused by Provider handling, and incorrect shipping label."
+
+### On-Time Pick and Pack Readiness
+
+**Target: 98% or higher**
+
+This measures the percentage of orders that are picked, packed, and ready for carrier pickup by the agreed cutoff time.
+
+**Recommended language:**
+
+> "Provider shall pick, pack, and tender to carrier no less than 98% of orders received before the daily Order Cutoff Time (defined in Exhibit A) by the Carrier Pickup Time on the same business day. Orders received after the Order Cutoff Time shall be picked, packed, and tendered by the Carrier Pickup Time on the following business day."
+
+### Automatic Service Credits
+
+**Target: 5% service credit per missed metric, capped at 25% of monthly fees**
+
+Service credits must be automatic — not dependent on the shipper detecting the failure and filing a claim. If you have to ask for credits, you will not get them consistently.
+
+**Recommended language:**
+
+> "For each calendar month in which Provider fails to meet any SLA threshold defined in this Agreement, Provider shall apply a service credit equal to 5% of the monthly fulfillment fees (excluding carrier passthroughs) for each SLA metric missed. Service credits are cumulative across metrics but shall not exceed 25% of monthly fulfillment fees in any single month. Credits shall be applied automatically to the following month's invoice without requiring Client to file a claim or provide notice of the failure."
+
+<Callout type="info">
+The 25% monthly cap protects the provider from catastrophic credit exposure while ensuring that consistent underperformance has meaningful financial consequences. If the provider hits the cap regularly, the remedy is contract termination, not higher caps.
+</Callout>
+
+## Inventory Management
+
+### Cycle Count Requirements
+
+**Target: Weekly cycle counts covering at least 10% of active SKUs**
+
+Cycle counts are the primary mechanism for catching inventory discrepancies before they become customer-facing errors.
+
+**Recommended language:**
+
+> "Provider shall conduct cycle counts weekly, covering no less than 10% of active SKUs per count cycle, ensuring that 100% of active SKUs are counted at least once per calendar quarter. Cycle count methodology shall follow a stratified approach, prioritizing high-velocity and high-value SKUs."
+
+### Monthly Full Reconciliation
+
+**Target: 99% inventory accuracy on full monthly reconciliation**
+
+> "Provider shall conduct a full inventory reconciliation monthly, comparing system-of-record quantities to physical counts for all active SKUs. Inventory Accuracy Rate shall be no less than 99%, defined as the number of SKU-location combinations where the physical count matches the system count, divided by total SKU-location combinations."
+
+### Discrepancy Reporting and Resolution
+
+**Target: Reported within 48 hours, corrected within 5 business days**
+
+> "Provider shall report any inventory discrepancy discovered through cycle counts, reconciliation, or operational observation to Client within 48 hours of discovery. Provider shall investigate and resolve the discrepancy — including root cause determination and corrective action — within 5 business days. Unresolved discrepancies beyond 5 business days shall be treated as Provider-caused shrinkage and subject to the liability provisions of this Agreement."
+
+## Data Access
+
+<Callout type="warning">
+SLA language without data is unenforceable. If you cannot independently verify the provider's performance claims, your SLAs exist on paper only. Data access is not a nice-to-have — it is the mechanism that makes every other clause in the contract meaningful.
+</Callout>
+
+### Real-Time API Access
+
+**Recommended language:**
+
+> "Provider shall provide Client with real-time API access to the following data sets: (a) current inventory levels by SKU and location, (b) order status including pick, pack, and ship timestamps, (c) shipment tracking numbers and carrier confirmations, (d) return receipt and inspection status. 'Real-time' is defined as data updated within 15 minutes of the triggering event. API documentation shall be provided at onboarding and updated within 5 business days of any endpoint or schema change."
+
+### Reporting and Data Retention
+
+> "Provider shall deliver weekly performance reports covering all SLA metrics defined in this Agreement, including raw data and calculated results. Provider shall retain all transaction-level data for a minimum of 24 months from the date of the transaction and shall make such data available for export in standard formats (CSV, JSON, or XML) upon Client request within 5 business days."
+
+## Audit Rights
+
+### Scope and Frequency
+
+**Target: Twice-annual audits with 30-day notice**
+
+> "Client shall have the right to conduct up to two (2) on-site audits per calendar year, upon 30 calendar days' written notice to Provider. Each audit shall not exceed five (5) business days in duration. Audits may cover billing accuracy, inventory accuracy, SLA compliance, and operational procedures. Provider shall make available all relevant records, systems, and personnel to support the audit."
+
+### Audit Methodology
+
+> "Audits may include but are not limited to: (a) review of invoiced charges against source documentation (scan logs, weight tickets, order records), (b) physical inventory spot checks compared to system records, (c) review of SLA calculation methodology and source data, (d) observation of operational processes including pick/pack, receiving, and returns handling. Client may engage a third-party auditor at Client's expense."
+
+### Audit Remediation
+
+> "Provider shall respond to audit findings within 15 business days of receiving the written audit report. For billing discrepancies, Provider shall issue credits or refunds within 30 days. For operational deficiencies, Provider shall submit a corrective action plan with implementation timeline. Client reserves the right to conduct a follow-up audit within 90 days to verify corrective actions."
+
+## Liability
+
+### Replacement Cost Standard
+
+Tie liability to the actual value of the product, not an artificially low blanket cap.
+
+**Recommended language:**
+
+> "Provider's liability for lost, damaged, or destroyed inventory shall be calculated at the replacement cost of the affected product, defined as the lower of (a) Client's most recent landed cost for the item (including product cost, inbound freight, and duties) or (b) the invoiced retail price to the end customer. This liability applies to losses caused by Provider negligence, errors, theft, or environmental failures (temperature, water, pest) within Provider's facility."
+
+### Liability Caps
+
+> "Provider's aggregate liability under this Agreement shall not be less than the greater of (a) $500,000 or (b) the total fees paid by Client to Provider in the preceding 12-month period. Per-incident liability shall not be less than the replacement cost of the affected inventory plus direct shipping costs incurred to fulfill affected orders."
+
+<Callout type="info">
+Many providers will propose blanket liability caps of $50,000-100,000 regardless of the inventory value they hold. If they are storing $500,000 of your product, a $50,000 cap means they bear 10% of the risk and you bear 90%. Negotiate caps proportional to the value at risk.
+</Callout>
+
+## Five Critical Traps to Avoid
+
+### 1. Vague SLA Language
+
+**The trap:** SLAs that use qualitative terms ("best efforts," "commercially reasonable," "industry standard") instead of numbers.
+
+**The consequence:** No enforceable performance standard. The provider can argue that any level of performance was "commercially reasonable" given the circumstances.
+
+**The fix:** Every SLA must include a numeric threshold, a measurement methodology, a reporting frequency, and an automatic remedy.
+
+### 2. Missing Data Feeds
+
+**The trap:** The contract guarantees SLA performance but does not guarantee the data access needed to verify it.
+
+**The consequence:** You depend on the provider's self-reported performance metrics, which are inherently conflicted. Discrepancies are invisible until a customer complaint reveals them.
+
+**The fix:** Require real-time API access to transaction-level data and independent access to the raw data behind every SLA calculation.
+
+### 3. Weak, Non-Automatic Remedies
+
+**The trap:** Service credits that require the shipper to detect the failure, file a formal claim, and wait for provider review before any credit is issued.
+
+**The consequence:** The administrative burden of claiming credits exceeds the credit value for most individual incidents. Credits go unclaimed, and the SLA has no teeth.
+
+**The fix:** Service credits must be automatic, calculated by the provider based on their own SLA reports, and applied to the next invoice without requiring a claim.
+
+### 4. Backdated Auto-Renewals
+
+**The trap:** The contract includes an auto-renewal clause that takes effect 90-180 days before the term end, effectively requiring you to decide whether to renew 6+ months before the contract expires.
+
+**The consequence:** By the time you evaluate alternatives, you are already locked into the next term. Termination triggers early-exit fees.
+
+**The fix:** Require explicit written renewal (no auto-renewal), or at minimum, reduce the renewal notice period to 30-60 days and eliminate early-termination fees after the initial term.
+
+### 5. Undisclosed Surcharges
+
+**The trap:** The rate card covers base services, but the contract allows the provider to add surcharges for peak periods, fuel, labor market changes, or "extraordinary circumstances" without predefined limits.
+
+**The consequence:** Your modeled cost per order is understated. Actual invoices exceed projections by 10-20% due to surcharges that were technically permitted but not visible during evaluation.
+
+**The fix:** Require that all surcharges be enumerated in the rate card with maximum percentages or dollar amounts. Any new surcharge requires 60 days' written notice and Client approval, with the right to terminate without penalty if the surcharge is not accepted.
+
+## Putting It Together
+
+A well-structured 3PL contract addresses these areas in order of operational impact:
+
+1. **Service descriptions and SLAs** — what the provider does, how it is measured, and what happens when they miss
+2. **Data access and reporting** — the infrastructure that makes SLAs verifiable
+3. **Billing mechanics** — rate card integration, billing triggers, and surcharge controls
+4. **Audit rights** — your ability to independently verify performance and billing
+5. **Liability and insurance** — financial protection proportional to the value at risk
+6. **Term and termination** — renewal mechanics, exit provisions, and transition support
+7. **Data portability** — export rights, format standards, and retention requirements
+
+<Callout type="info">
+No contract prevents all operational failures. The purpose of strong SLA language is to ensure that failures are visible, measurable, and financially consequential — so that both parties are incentivized to prevent them.
+</Callout>

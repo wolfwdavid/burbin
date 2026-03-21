@@ -1,0 +1,199 @@
+---
+title: "Fulfillment Onboarding and Exit Checklist: Avoid Portability, Lock-in, and Reconciliation Problems"
+description: "A combined onboarding and exit planning checklist for 3PL engagements — covering data contracts, billing verification, carrier portability, and the lock-in vectors that trap shippers when they need to transition."
+---
+
+<script>
+import Callout from '$lib/components/Callout.svelte'
+</script>
+
+<svelte:head>
+  <title>Fulfillment Onboarding and Exit Checklist: Avoid Portability, Lock-in, and Reconciliation Problems</title>
+  <meta name="description" content="A combined onboarding and exit planning checklist for 3PL engagements — covering data contracts, billing verification, carrier portability, and the lock-in vectors that trap shippers when they need to transition." />
+</svelte:head>
+
+# Fulfillment Onboarding and Exit Checklist
+
+Most shippers focus on onboarding mechanics — getting inventory to the warehouse and orders flowing — and defer exit planning until they need to leave. By then, the leverage has shifted. Data is in proprietary formats, carrier accounts are provider-controlled, and billing reconciliation is a forensic exercise.
+
+This checklist treats onboarding and exit planning as a single workstream. Every item you negotiate at onboarding protects your ability to transition later — and controls costs throughout the engagement.
+
+<Callout type="warning">
+The time to negotiate exit terms is during onboarding, when the provider is motivated to win your business. Once you are live and operationally dependent, your negotiating position weakens significantly.
+</Callout>
+
+## Two Required Provider Deliverables
+
+Before signing or going live, require these two documents from the provider. They are non-negotiable prerequisites for a controlled engagement.
+
+### 1. Written Service Description
+
+A document that specifies:
+
+- **Deliverables** — every service the provider will perform, stated in operational terms (not marketing language)
+- **Measurement methods** — how each deliverable is tracked and reported, including data sources, calculation methods, and reporting frequency
+- **Billing triggers** — the specific event or threshold that causes a charge to appear on your invoice, for every line item on the rate card
+
+<Callout type="info">
+If the provider cannot produce a written service description that maps every rate card line item to a billing trigger, you will not be able to audit invoices accurately. This is a red flag, not a minor gap.
+</Callout>
+
+### 2. Test Plan
+
+A structured plan that exercises every billing and exception pathway before you go live at full volume:
+
+- Test shipments across all weight and dimension bands in your catalog
+- Test every service tier (standard, expedited, overnight)
+- Test exception pathways: damaged inbound, short shipment, address correction, return receipt, inventory discrepancy
+- Test billing accuracy: verify that each test shipment generates the correct invoice line items at the correct rates
+- Test data feeds: confirm that inventory snapshots, shipment confirmations, and tracking data arrive in the agreed format and frequency
+
+## Verification Items
+
+Work through each of these during the onboarding period. Do not go live at full volume until every item is verified.
+
+### Data Contracts
+
+- **Exact formats specified** — agree on file formats (CSV, JSON, XML, EDI), field names, data types, and delimiters for every data exchange: inventory feeds, order files, shipment confirmations, invoices
+- **Schema documented** — a shared schema document that both parties reference, version-controlled and updated when changes occur
+- **Retention policies** — how long the provider retains your data after it is generated, and in what format you can retrieve it
+
+### SKU Mapping and Packaging Rules
+
+- **SKU mapping** — your internal SKU identifiers mapped to the provider's warehouse locations, with a defined process for adding, modifying, or deactivating SKUs
+- **Packaging rules** — box selection logic, void fill standards, and DIM weight definitions documented and agreed upon
+- **DIM weight definitions** — confirm the DIM divisor the provider uses matches your carrier contracts; mismatches here cause billing discrepancies
+
+### Explicit Billing Triggers
+
+For every line item on the rate card, document:
+
+- What event triggers the charge (order placed, item picked, pallet received, etc.)
+- How the quantity is measured (units, orders, pallets, cubic feet, weight)
+- When the charge is invoiced (real-time, weekly, monthly)
+- What documentation supports the charge (scan logs, weight tickets, photos)
+
+### Test Shipments
+
+- Process test orders across every weight and dimension band in your product catalog
+- Verify that billed weight matches actual weight within tolerance
+- Confirm that DIM weight calculations match your expectations
+- Check that carrier service level selection follows your routing rules
+- Validate tracking number format and delivery confirmation feeds
+
+### API and File Delivery Access
+
+- **Real-time API access** to inventory levels, order status, and shipment tracking
+- **Batch file delivery** on agreed schedule for inventory snapshots, invoice details, and performance reports
+- **Data retention** — minimum 24 months of transaction-level data accessible via API or file export
+- **Change management** — provider must give 30+ days notice before changing API endpoints, file formats, or data schemas
+
+### Returns Chain of Custody
+
+- **Returns receiving** — when and how returned items are logged into inventory
+- **Inspection criteria** — documented condition codes and the decision rules for restocking, refurbishing, or disposing
+- **Customer communication** — who triggers refund or replacement notifications and at what point in the process
+- **Timing SLAs** — maximum days from return receipt to inspection completion and inventory update
+
+### Insurance and Claims Procedures
+
+- **Coverage scope** — what is covered (damage, loss, theft) and what is excluded
+- **Claim filing process** — documentation required, filing deadlines, and resolution timelines
+- **Liability limits** — maximum per-incident and per-period liability, and how replacement cost is calculated
+- **Provider versus carrier claims** — clear delineation of which entity is liable for damage during storage versus transit
+
+## Exit Checklist
+
+Plan and negotiate these items during onboarding. Execute them when transitioning away from the provider.
+
+### Data Exports
+
+- **Full transaction history** exported in the same schema used during the engagement — not a proprietary summary format
+- **Inventory snapshot** with current quantities, locations, condition codes, lot numbers, and serial numbers where applicable
+- **Order history** with line-item detail, shipment tracking, delivery confirmation, and return status
+- **Invoice archive** covering the full engagement period with line-item detail
+
+### Physical Inventory
+
+- **Joint physical count** — both parties participate in a wall-to-wall inventory count before transition
+- **Condition codes** — every unit classified by condition (sellable, damaged, expired, quarantined) with photographic documentation for non-sellable items
+- **Discrepancy resolution** — agreed process and timeline for resolving count differences, including financial responsibility
+
+### Itemized Invoice Line Mapping
+
+- **Final invoice** reconciled line by line against the rate card and service description
+- **Outstanding credits** identified and either applied or refunded before contract termination
+- **Disputed charges** resolved through the agreed dispute process with documented outcomes
+
+### Carrier Account Portability
+
+- **Carrier accounts** — confirm whether carrier accounts are in your name or the provider's name
+- **If provider-controlled** — negotiate transition assistance: the provider continues shipping on their account for 30-60 days while you establish direct carrier accounts
+- **Rate history** — obtain documentation of the rates you were paying through the provider's accounts to use as a baseline in direct carrier negotiations
+
+### Asset and IP Returns
+
+- **Custom packaging** — any branded boxes, inserts, or packaging materials returned or disposed of per your instructions
+- **Equipment** — any equipment you provided (scanners, printers, fixtures) inventoried and returned
+- **Intellectual property** — confirm that the provider has no ongoing rights to your product images, descriptions, or customer data
+
+## Billing Reconciliation
+
+### Master Mapping Tables
+
+Create and maintain a mapping table that connects:
+
+- Every rate card line item to a billing trigger
+- Every billing trigger to a data source (scan log, weight ticket, order record)
+- Every data source to an audit method (API query, file export, manual verification)
+
+This table is the foundation for ongoing billing accuracy and exit reconciliation.
+
+### Quarterly Audits
+
+- **Sample size** — audit a minimum of 5% of invoiced transactions per quarter, stratified across all charge types
+- **Methodology** — compare invoiced charges to source data using the master mapping table
+- **Tolerance** — flag any charge type where the error rate exceeds 2% of sampled transactions
+- **Resolution** — present findings to the provider with documentation; require credit or adjustment within 30 days
+
+<Callout type="info">
+Quarterly audits are not adversarial — they are maintenance. Providers with clean billing welcome audits because they build trust. Providers who resist audits are telling you something important.
+</Callout>
+
+## Common Lock-in Vectors
+
+These are the mechanisms that make transitions expensive and slow. Address each one during onboarding to preserve portability.
+
+| Lock-in Vector | How It Traps You | Onboarding Countermeasure |
+| :--- | :--- | :--- |
+| **Proprietary data schemas** | Your transaction history is stored in a format only the provider's systems can read, making export costly and lossy. | Require standard-format data exports (CSV/JSON) as a contractual right from day one. |
+| **Provider-controlled carrier accounts** | Shipping rates are tied to the provider's account; leaving means losing negotiated rates and starting carrier negotiations from scratch. | Maintain your own carrier accounts in parallel, even if you ship on the provider's rates. |
+| **Custom labeling and packaging** | The provider uses proprietary label formats or packaging workflows that are not portable to another facility. | Use standard label formats (GS1, carrier-native) and document all packaging specs in your own systems. |
+| **Knowledge silos** | Operational procedures, exception handling, and customer escalation paths exist only in the provider's team's heads. | Require written SOPs for every operational process, updated quarterly, and stored in your document repository. |
+| **Incomplete data retention** | The provider purges transaction data after 12 months, eliminating your ability to audit historical billing or analyze trends. | Contractually require 24+ months of data retention with export rights, and independently archive key datasets monthly. |
+
+## Decision Thresholds by Volume
+
+The level of contractual protection you need scales with volume and regulatory exposure.
+
+| Volume Tier | Monthly Packages | Minimum Requirements |
+| :--- | :--- | :--- |
+| **Small** | Under 1,000 | Manual data exports are acceptable. Focus on carrier account portability and basic billing verification. Standard exit notice periods (60-90 days). |
+| **Mid-range** | 1,000-10,000 | Require standard-format automated exports, quarterly audit sampling, and documented SOPs. Negotiate 30-day data export windows at exit. |
+| **High-volume or regulated** | Above 10,000 or regulated products | Demand contractual data export rights with SLAs, real-time API access, independent carrier accounts, and annual audit rights. Exit provisions must include joint inventory counts and 60-day transition support. |
+
+<Callout type="warning">
+Regulated products (food, pharmaceuticals, hazmat, medical devices) require additional compliance documentation that must be portable. If your provider maintains regulatory records on your behalf, ensure those records are exportable in audit-ready formats with chain-of-custody documentation.
+</Callout>
+
+## Putting It All Together
+
+The onboarding and exit checklist is not a one-time exercise. Use it as a living document:
+
+1. **Before signing** — negotiate every exit provision and data right listed above
+2. **During onboarding** — verify every item through the test plan before going live at full volume
+3. **Quarterly** — run billing audits and confirm data export mechanisms still function
+4. **Annually** — review SOPs, carrier account status, and data retention compliance
+5. **At exit** — execute the exit checklist methodically, allowing 60-90 days for a clean transition
+
+The cost of thorough onboarding planning is a few hours of negotiation. The cost of discovering lock-in during an exit is weeks of disruption, data loss, and financial exposure.

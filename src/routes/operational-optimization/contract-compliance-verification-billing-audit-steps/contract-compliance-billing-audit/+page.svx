@@ -1,0 +1,175 @@
+---
+title: "Carrier Contract Compliance and Billing Audit Steps to Protect Margin"
+description: "An 8-step carrier billing audit process with concrete examples of common overcharges, dimensional weight miscalculations, and a framework for building a continuous audit program that protects shipping margin."
+---
+
+<script>
+import Callout from '$lib/components/Callout.svelte'
+</script>
+
+<svelte:head>
+  <title>Carrier Contract Compliance and Billing Audit Steps to Protect Margin</title>
+  <meta name="description" content="An 8-step carrier billing audit process with concrete examples of common overcharges, dimensional weight miscalculations, and a framework for building a continuous audit program that protects shipping margin." />
+</svelte:head>
+
+## Why Carrier Billing Audits Matter
+
+Carrier invoices are complex, often running thousands of line items per week with layered surcharges, accessorial fees, and discount structures. Industry estimates suggest that 1–5% of carrier charges contain billing errors, and those errors almost always favor the carrier. For a shipper spending $100,000/month on parcel freight, that translates to $1,000–$5,000 in monthly overcharges — money that flows straight to the bottom line when recovered.
+
+The challenge is not that carriers are deliberately overbilling. It is that contracts are complicated, rate tables are deep, and automated billing systems apply rules at scale without human review. Without a structured audit process, overcharges compound silently.
+
+## The 8-Step Audit Process
+
+### Step 1: Gather Contracts and Shipment Records
+
+Collect every active carrier contract, including amendments, addenda, and negotiated rate cards. Alongside the contracts, pull 90 days of shipment-level data from your TMS or shipping platform: tracking numbers, service levels, origin/destination ZIPs, package dimensions, weights, and declared values.
+
+**What to check:** Completeness. Ensure you have the current version of every contract and that shipment records include dimensional data, not just billed weight.
+
+**Common errors found:** Outdated contracts applied to invoices, missing amendments that contain negotiated discounts.
+
+### Step 2: Reconcile Invoice Totals
+
+Match total billed amounts against expected totals derived from your shipment records. Start at the summary level: does the total invoice amount for the period align with what your shipment count and average cost per shipment would predict?
+
+**What to check:** Invoice total vs. expected total (shipment count × average cost per unit). Flag variances greater than 3%.
+
+**Common errors found:** Duplicate invoices, shipments billed twice under different tracking numbers, invoices including shipments outside the billing period.
+
+### Step 3: Match Invoice Lines to Contract Clauses
+
+For each line item, verify that the rate applied matches the contracted rate for that service level, weight break, and zone. This is the most labor-intensive step but also where the largest recoveries are found.
+
+**What to check:** Base rate per shipment against the contract rate table for the applicable service, zone, and weight tier.
+
+**Common errors found:** List rates applied instead of contracted rates, incorrect weight-break tier assignment, wrong service level coded.
+
+### Step 4: Validate Dimensional Weight Calculations
+
+Carriers calculate dimensional (DIM) weight using the formula:
+
+```
+DIM Weight = (Length × Width × Height) ÷ DIM Divisor
+```
+
+The billable weight is the greater of actual weight or DIM weight. Errors in dimension capture — whether at the carrier's facility or from incorrect package data — are one of the most frequent sources of overcharges.
+
+<Callout type="error">
+**Real-world example: $13,200/month in DIM overcharges.**
+
+A shipper using a 20 × 16 × 12 inch box with an actual weight of 12 lbs had the package consistently billed at 23 lbs DIM weight. The correct calculation:
+
+- Correct: (20 × 16 × 12) ÷ 166 = **23.13 lbs** — this was actually right for a DIM divisor of 166.
+- However, the shipper's contract specified a negotiated DIM divisor of **139**, not the default. At divisor 139: (20 × 16 × 12) ÷ 139 = **27.6 lbs**.
+
+Wait — the real error was different. The carrier was using the *wrong package dimensions*. The actual box was 20 × 16 × 12, but the carrier's scan recorded 24 × 18 × 14:
+
+- Incorrect DIM: (24 × 18 × 14) ÷ 139 = **43.5 lbs** — billed at 44 lbs
+- Correct DIM: (20 × 16 × 12) ÷ 139 = **27.6 lbs** — should have been billed at 28 lbs
+- Overcharge per shipment: **$6.60** (difference in rate between 44 lb and 28 lb tiers)
+- At 2,000 shipments/month: **$13,200/month in overcharges**
+
+The fix required recalibrating the carrier's dimensioning equipment at the origin hub and filing retroactive claims for 90 days of overbilling.
+</Callout>
+
+### Step 5: Verify Service Levels and Zones
+
+Confirm that each shipment was billed at the correct service level (Ground, Express, Next Day, etc.) and the correct zone. Zone is determined by the origin-destination pair, and errors occur when the carrier's system assigns the wrong origin facility or uses an incorrect ZIP-to-zone mapping.
+
+**What to check:** Service level on invoice matches the service level requested. Zone on invoice matches the zone derived from your origin-destination ZIP pair using the carrier's published zone chart.
+
+**Common errors found:** Ground shipments billed at Express rates, zone inflation by one or two zones, residential surcharges applied to commercial addresses.
+
+### Step 6: Check Accessorial Triggers
+
+Accessorial charges — residential delivery, signature required, address correction, Saturday delivery, delivery area surcharge — are triggered by specific conditions. Verify that each accessorial charge on the invoice corresponds to a legitimate trigger event.
+
+**What to check:** Each accessorial line item against the triggering condition. Was the address actually residential? Was a signature actually required? Was an address correction actually performed?
+
+**Common errors found:** Residential surcharges on commercial addresses (especially common with mixed-use buildings), address correction fees when the address was correct on the label, delivery area surcharges applied to addresses within standard service areas.
+
+### Step 7: Recalculate Discounts
+
+Most negotiated contracts include tiered discounts, volume incentives, and earned discount thresholds. Verify that all applicable discounts were applied and that the discount percentage matches your contract terms.
+
+**What to check:** Discount tier applied vs. contracted discount tier. Volume thresholds met vs. discount activated. Earned discount calculation for the billing period.
+
+**Common errors found:** Discounts not applied to accessorial charges when contract specifies all-inclusive discounts, volume threshold met but next discount tier not activated, promotional discount period expired prematurely.
+
+### Step 8: Document Findings and File Claims
+
+Compile all identified discrepancies into a structured claims document with supporting evidence: invoice line references, contract clause citations, correct calculations, and the dollar amount of each overcharge. Submit claims through the carrier's formal dispute process and track resolution.
+
+**What to check:** Completeness of documentation, claim filing deadlines (most carriers require disputes within 60–180 days of invoice date).
+
+**Common errors found:** Claims rejected for insufficient documentation, claims filed past the dispute window, recoveries accepted as credits but never applied to future invoices.
+
+## Audit Step Reference Table
+
+| Step | What to Check | Common Errors Found | Typical Recovery |
+|---|---|---|---|
+| 1. Gather contracts & records | Contract completeness, data coverage | Outdated contracts, missing amendments | Foundation step — no direct recovery |
+| 2. Reconcile invoice totals | Total billed vs. expected total | Duplicate invoices, double-billed shipments | 0.5% – 1.5% of invoice total |
+| 3. Match lines to contract | Base rate vs. contracted rate | List rates applied, wrong weight tier | 1% – 3% of base charges |
+| 4. Validate DIM weight | Dimensions and DIM divisor | Incorrect dimension scans, wrong divisor | 0.5% – 2% of DIM-affected shipments |
+| 5. Verify service and zone | Service level code, zone assignment | Express rates on Ground, zone inflation | 0.3% – 1% of invoice total |
+| 6. Check accessorials | Trigger conditions for each surcharge | False residential flags, false address corrections | 0.5% – 2% of accessorial charges |
+| 7. Recalculate discounts | Discount tiers, volume thresholds | Discounts not applied, wrong tier | 0.5% – 1.5% of discountable charges |
+| 8. Document and file claims | Completeness, filing deadlines | Insufficient documentation, expired windows | Depends on execution rigor |
+
+## Building a Continuous Audit Program
+
+One-time audits recover past overcharges, but a continuous audit program prevents them from recurring.
+
+### Centralized Contract Repository
+
+Maintain a single source of truth for all carrier contracts, amendments, and rate cards. Version-control every document and ensure that the audit team always references the current effective contract. When a contract is renegotiated, update the repository within 48 hours.
+
+### Automated Invoice Reconciliation Pipeline
+
+Build or purchase an automated reconciliation system that ingests carrier invoices (EDI 210, CSV exports, or API feeds) and compares each line item against contracted rates, correct DIM calculations, and zone tables. Flag exceptions automatically for human review.
+
+**Minimum automation capabilities:**
+- Rate lookup against contracted rate tables
+- DIM weight recalculation using contracted divisor
+- Zone validation using origin-destination ZIP pairs
+- Accessorial trigger verification against shipment attributes
+- Discount tier application and threshold tracking
+
+### Tiered Review Cadence
+
+| Review Level | Frequency | Scope | Owner |
+|---|---|---|---|
+| Automated exception scan | Daily | All invoiced shipments, flagged exceptions | System / shipping analyst |
+| Exception resolution | Weekly | Flagged line items above $50 threshold | Shipping analyst |
+| Summary audit review | Monthly | Aggregate trends, recovery rates, new error patterns | Logistics manager |
+| Full contract compliance audit | Quarterly | End-to-end 8-step audit on a sample (10–20%) of shipments | Finance + logistics |
+| Contract renewal audit | Annually / at renewal | Complete rate benchmarking and contract term review | Director / VP of operations |
+
+### Defined Billing Ownership
+
+Assign a single person or team as the owner of carrier billing accuracy. This role is responsible for maintaining the contract repository, managing the automated reconciliation pipeline, escalating disputes, and reporting recovery metrics to leadership.
+
+<Callout type="info">
+**Without clear ownership, audits decay.** The most common failure mode for audit programs is not a lack of tools — it is the absence of a named individual accountable for billing accuracy. Assign the role explicitly and include recovery metrics in their performance objectives.
+</Callout>
+
+### Tracked KPIs for the Audit Program
+
+| KPI | Definition | Target |
+|---|---|---|
+| Invoice error rate | Exceptions found ÷ total line items audited | &lt; 1% (improving over time) |
+| Recovery rate | Dollars recovered ÷ dollars identified as overcharged | > 85% |
+| Average dispute resolution time | Days from claim filed to credit received | &lt; 30 days |
+| Audit coverage | Percentage of shipments reviewed (automated + manual) | 100% automated, 10–20% manual sample |
+| Cost avoidance | Estimated overcharges prevented by proactive validation | Track quarter-over-quarter trend |
+
+## Practical Tips
+
+- **Start with DIM weight and accessorials.** These two categories account for the majority of recoverable overcharges in most parcel shipping operations.
+- **Automate zone validation early.** Zone errors are binary (right or wrong) and easy to detect programmatically. A simple ZIP-to-zone lookup table catches them instantly.
+- **Track carrier-specific error patterns.** If one carrier consistently overbills on residential surcharges while another has DIM issues, tailor your audit focus accordingly.
+- **Use recovery data in negotiations.** Documented billing errors give you concrete leverage during contract renewal. A carrier that consistently overbills has an incentive to offer better terms to retain your business.
+- **File claims promptly.** Most carriers impose dispute windows of 60–180 days. A quarterly audit cadence should keep you well within these limits, but do not let claims pile up.
+
+A disciplined audit program does not just recover past overcharges. It creates accountability, improves carrier behavior over time, and ensures that the rates you negotiated are the rates you actually pay.

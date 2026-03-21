@@ -1,0 +1,189 @@
+---
+title: "Operational KPIs and Quick Dashboards for Shipping Operations"
+description: "A practical guide to building compact shipping dashboards with 10 essential KPIs, alert thresholds, layout recommendations, and a reference table of formulas and targets for parcel and freight operations."
+---
+
+<script>
+import Callout from '$lib/components/Callout.svelte'
+</script>
+
+<svelte:head>
+  <title>Operational KPIs and Quick Dashboards for Shipping Operations</title>
+  <meta name="description" content="A practical guide to building compact shipping dashboards with 10 essential KPIs, alert thresholds, layout recommendations, and a reference table of formulas and targets for parcel and freight operations." />
+</svelte:head>
+
+## The Case for Compact Dashboards
+
+Most shipping operations suffer from one of two dashboard problems: no dashboard at all, or a dashboard with 40+ metrics that nobody reads. The goal is a compact view — 6 to 10 actionable metrics — that a logistics manager can scan in under 60 seconds and know whether the operation is healthy, degrading, or in trouble.
+
+A well-built shipping dashboard answers three questions every morning:
+
+1. **Are we spending what we expected?** (Cost metrics)
+2. **Are packages arriving on time and intact?** (Service metrics)
+3. **Is anything trending in the wrong direction?** (Trend and exception metrics)
+
+## The 10 Essential KPIs
+
+### KPI Reference Table
+
+| KPI | Formula | Target | Alert Threshold |
+|---|---|---|---|
+| Cost Per Shipped Unit (all-in) | Total shipping spend ÷ total units shipped | Varies by product; track trend | > 5% increase month-over-month |
+| Dimensional Weight Gap | Avg DIM weight − avg actual weight, per shipment | &lt; 2 lbs gap | Gap widening > 0.5 lbs month-over-month |
+| On-Time Delivery Rate | Deliveries by promised date ÷ total deliveries | ≥ 95% (Ground), ≥ 98% (Express) | Below 95% Ground or 98% Express |
+| Exceptions Per 1,000 Shipments | (Address corrections + holds + reroutes) ÷ shipments × 1,000 | &lt; 15 per 1,000 | > 20 per 1,000 |
+| Claims Rate | Damage + loss claims filed ÷ total shipments | &lt; 0.5% (small parcel), &lt; 1% (freight) | > 0.5% small parcel, > 1% freight |
+| Claims Recovery Value | Dollars recovered from claims ÷ dollars claimed | > 80% | &lt; 70% |
+| Surcharge Prevalence | Total surcharge dollars ÷ total shipping spend | &lt; 18% of total spend | Increase > $0.25/shipment week-over-week |
+| Claims Processing Time | Avg days from claim filed to resolution | &lt; 21 days | > 30 days |
+| Load/Peak Capacity Utilization | Actual daily shipments ÷ maximum daily capacity | 65% – 85% baseline | > 90% sustained (3+ days) |
+| Invoice Dispute Rate and Recovery | Disputed line items ÷ total line items; dollars recovered ÷ dollars disputed | Dispute rate &lt; 2%; recovery > 85% | Dispute rate > 3%; recovery &lt; 75% |
+
+### Cost Per Shipped Unit (All-In)
+
+This is the single most important metric. It includes base freight, fuel surcharges, accessorials, insurance, packaging materials, and any technology fees. Tracking it at a blended level catches macro cost drift; breaking it down by carrier, service level, and origin reveals where the drift originates.
+
+**How to calculate:** Sum all shipping-related costs for the period (freight + surcharges + accessorials + packaging + insurance + platform fees) and divide by total units shipped.
+
+### Dimensional Weight Gap
+
+The gap between DIM weight and actual weight measures how much air you are shipping. A persistent or growing gap signals packaging inefficiency — boxes are too large, void fill is excessive, or SKU-to-box mapping is suboptimal.
+
+**How to calculate:** For each shipment, subtract actual weight from billed DIM weight. Average across all shipments for the period.
+
+### On-Time Delivery Rate
+
+Measures the percentage of shipments that arrive by the carrier's committed delivery date. Split this by service level: Ground has different expectations than Express or Next Day.
+
+**How to calculate:** Count deliveries scanned as delivered on or before the committed date, divided by total deliveries with a committed date.
+
+<Callout type="warning">
+**Use carrier-committed dates, not estimated dates.** Many carriers provide both a "committed" delivery date (contractually binding, eligible for refund) and an "estimated" delivery date (non-binding). Track against the committed date to measure actual service performance and identify refund-eligible failures.
+</Callout>
+
+### Exceptions Per 1,000 Shipments
+
+Exceptions include address corrections, delivery holds, reroutes, refused deliveries, and undeliverable packages. Each exception adds cost (address correction fees, return shipping) and degrades customer experience.
+
+**How to calculate:** Count all exception events in the period, divide by total shipments, multiply by 1,000.
+
+### Claims Rate and Recovery Value
+
+The claims rate measures how often shipments are damaged or lost. The recovery value measures how effectively you recoup costs when claims are filed. Both matter — a low claims rate with poor recovery still costs money.
+
+**How to calculate:** Claims rate = claims filed ÷ total shipments. Recovery value = dollars received from carrier ÷ total dollars claimed.
+
+### Surcharge Prevalence
+
+Surcharges (fuel, residential, delivery area, oversize, peak season) can represent 15–25% of total shipping spend. Tracking surcharge prevalence as a share of total spend and as a per-shipment dollar amount reveals whether surcharge creep is eroding your negotiated base rates.
+
+**How to calculate:** Total surcharge dollars for the period ÷ total shipping spend for the period.
+
+### Claims Processing Time and Closure Rate
+
+How long it takes to resolve a claim affects cash flow and operational overhead. Long claim cycles tie up resources and delay recovery. Track both the average processing time and the percentage of claims closed (paid or denied) within the target window.
+
+**How to calculate:** Average calendar days from claim filing date to resolution date. Closure rate = claims resolved within target window ÷ total claims filed.
+
+### Load/Peak Capacity Utilization
+
+Measures how close your fulfillment operation is running to its maximum daily shipping capacity. Sustained utilization above 90% leaves no buffer for volume spikes and leads to overtime, errors, and missed cutoffs.
+
+**How to calculate:** Actual shipments processed per day ÷ maximum shipments the facility can process per day (based on staffing, station count, and operating hours).
+
+### Cost Per Pound and Per Cubic Foot
+
+Useful for freight and LTL operations where weight and volume drive pricing. Tracking cost per pound and cost per cubic foot separately reveals whether you are paying more for heavy shipments, bulky shipments, or both.
+
+**How to calculate:** Total freight cost ÷ total weight shipped (lbs). Total freight cost ÷ total cubic feet shipped.
+
+### Invoice Dispute Rate and Recovery
+
+Tracks how often you dispute carrier invoice line items and how much of the disputed amount you actually recover. A rising dispute rate may indicate carrier billing system issues or contract misapplication. Low recovery rates suggest weak documentation or ineffective dispute processes.
+
+**How to calculate:** Disputed line items ÷ total invoiced line items. Dollars recovered from disputes ÷ total dollars disputed.
+
+## Dashboard Layout
+
+### Top Row: At-a-Glance Tiles (3–5 Metrics)
+
+The top row should contain 3–5 tiles, each showing a single KPI with:
+
+- **Current value** (large font)
+- **Trend sparkline** (trailing 30 days or 12 weeks)
+- **Status indicator** (green/yellow/red based on alert thresholds)
+
+Recommended top-row metrics:
+
+1. Cost Per Shipped Unit (all-in)
+2. On-Time Delivery Rate
+3. Exceptions Per 1,000 Shipments
+4. Claims Rate
+5. Surcharge Prevalence
+
+These five metrics give an immediate operational health check. If all five are green, the operation is healthy. One yellow metric warrants investigation. Any red metric requires same-day attention.
+
+### Second Row: Breakdowns
+
+Immediately below the tiles, provide drill-down breakdowns for each top-row metric:
+
+| Breakdown Dimension | Applies To | Purpose |
+|---|---|---|
+| By carrier | All metrics | Identify which carrier is driving a metric change |
+| By service level | Cost, on-time, exceptions | Reveal service-level-specific degradation |
+| By origin location | All metrics | For multi-node operations, isolate location-specific issues |
+| By week / month | All metrics | Trend analysis and seasonality detection |
+
+### Third Row: Detail Tables
+
+Provide sortable tables for exception shipments, open claims, and invoice disputes. These tables serve the analyst who needs to investigate after the dashboard flags an issue.
+
+## Alert Thresholds
+
+Alerts should be configured to fire automatically when a KPI breaches its threshold. Keep the alert list tight — too many alerts cause alert fatigue and get ignored.
+
+| Alert | Condition | Severity | Notification |
+|---|---|---|---|
+| Cost spike | Cost per unit > 5% above prior month average | High | Email + Slack to logistics manager |
+| On-time degradation (Ground) | On-time rate &lt; 95% for trailing 7 days | High | Email + Slack to logistics manager |
+| On-time degradation (Express) | On-time rate &lt; 98% for trailing 7 days | Critical | Email + Slack to logistics manager + VP ops |
+| Claims spike | Claims rate > 0.5% for trailing 14 days (small parcel) | High | Email to logistics manager + claims team |
+| Surcharge creep | Surcharge per shipment increases > $0.25 week-over-week | Medium | Email to logistics analyst |
+| Capacity warning | Daily utilization > 90% for 3+ consecutive days | High | Email + Slack to operations manager |
+| Dispute backlog | Open disputes > 30 days old exceed 20% of total disputes | Medium | Email to billing analyst |
+
+<Callout type="info">
+**Review alert thresholds quarterly.** As your operation grows and seasonality patterns change, static thresholds become noisy or too lax. Adjust thresholds based on trailing 90-day performance to maintain signal quality.
+</Callout>
+
+## Implementation Notes
+
+### Data Sources
+
+- **Carrier invoices** (EDI 210, API, or CSV exports) for cost, surcharge, and billing data
+- **Shipping platform / TMS** for shipment-level data: tracking numbers, dimensions, weights, service levels, timestamps
+- **Carrier tracking APIs** for delivery performance and exception events
+- **Claims management system** (or carrier portals) for claims data
+
+### Refresh Cadence
+
+- **Daily:** Cost per unit, on-time rate, exceptions, capacity utilization
+- **Weekly:** Claims rate, surcharge prevalence, invoice disputes
+- **Monthly:** Full trend analysis, cost breakdowns by carrier and service level, recovery metrics
+
+### Tools
+
+You do not need an enterprise BI platform to start. A well-structured spreadsheet updated daily covers the first three months. As volume grows, migrate to a lightweight BI tool (Metabase, Looker Studio, or similar) connected to your shipping data warehouse.
+
+The goal is not a beautiful dashboard. The goal is a dashboard that gets looked at every day and drives action when a metric moves. Start simple, prove the value, then invest in tooling.
+
+## From Dashboard to Action
+
+A dashboard without a response protocol is just a screen. Define what happens when each alert fires:
+
+1. **Who investigates?** Name a specific role, not "the team."
+2. **What is the investigation checklist?** For each KPI, maintain a 3–5 step diagnostic process.
+3. **What is the escalation path?** Define when an issue moves from analyst to manager to director.
+4. **What is the resolution timeline?** Set expectations: cost spikes investigated within 24 hours, root cause identified within 72 hours, corrective action within 7 days.
+
+The dashboard is the detection layer. The response protocol is the correction layer. Both are required for operational improvement.

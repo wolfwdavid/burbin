@@ -1,0 +1,150 @@
+---
+title: "Model: Warehouse vs 3PL Break-Even for Different Volume Bands"
+description: "A quantitative break-even framework comparing in-house warehousing to third-party logistics across volume bands, with worked examples, cost tables, and guidance for RFP evaluation and negotiation."
+---
+
+<script>
+import Callout from '$lib/components/Callout.svelte'
+</script>
+
+<svelte:head>
+  <title>Model: Warehouse vs 3PL Break-Even for Different Volume Bands</title>
+  <meta name="description" content="A quantitative break-even framework comparing in-house warehousing to third-party logistics across volume bands, with worked examples, cost tables, and guidance for RFP evaluation and negotiation." />
+</svelte:head>
+
+## Why a Break-Even Model Matters
+
+Choosing between running your own warehouse and outsourcing to a 3PL is rarely an all-or-nothing decision. The economics shift as order volumes change, and most operators either over-commit to a warehouse lease too early or stay with an expensive 3PL too long. A break-even model gives you a concrete order-volume threshold that tells you exactly when one option becomes cheaper than the other.
+
+## The Break-Even Formula
+
+The core equation isolates the monthly order quantity **Q\*** at which total in-house cost equals total 3PL cost:
+
+```
+Q* = (F_in − F_3) / [(v_3 + s_3 + r_3 + ret_3) − (v_in + s_in + r_in + ret_in)]
+```
+
+Where:
+
+- **F_in** — Fixed monthly in-house overhead (rent, utilities, insurance, WMS license, salaried staff)
+- **F_3** — Fixed monthly 3PL fees (account management, minimum commitments, platform access)
+- **v_in / v_3** — Variable per-order labor cost (pick, pack, label)
+- **s_in / s_3** — Per-order storage allocation cost
+- **r_in / r_3** — Per-order inbound receiving cost
+- **ret_in / ret_3** — Per-order returns handling cost
+
+The formula works because in-house fulfillment front-loads cost into fixed overhead while 3PLs spread it across per-order fees. Below the break-even point, the 3PL's variable model wins. Above it, fixed overhead is amortized across enough orders to make in-house cheaper.
+
+## Key Input Variables and Typical Ranges
+
+| Cost Component | In-House Range | 3PL Range | Notes |
+|---|---|---|---|
+| Fixed monthly overhead (F) | $8,000 – $40,000/mo | $0 – $5,000/mo | In-house includes rent, utilities, insurance, WMS. 3PL fixed fees vary; some charge $0 with volume commitments. |
+| Per-order pick & pack labor (v) | $3.50 – $9.00/order | $3.50 – $10.00/order | In-house cost drops with volume; 3PL cost drops with committed tiers. |
+| Per-order storage allocation (s) | $0.30 – $1.50/order | $0.40 – $2.50/order | Driven by SKU count and cube per order. 3PLs charge per pallet-position or cubic foot. |
+| Per-order inbound receiving (r) | $0.15 – $0.60/order | $0.20 – $1.00/order | Reflects receiving labor amortized across orders in a shipment. |
+| Per-order returns handling (ret) | $1.50 – $5.00/order | $2.00 – $8.00/order | Only applied to the percentage of orders returned. Weight by your return rate. |
+
+<Callout type="warning">
+**Request itemized pricing, not blended rates.** When evaluating 3PL proposals, insist on a line-item breakdown for pick, pack, storage, receiving, and returns. A single "fulfillment fee" makes it impossible to populate this model accurately and hides margin-eroding surcharges.
+</Callout>
+
+## Worked Example
+
+Suppose a mid-size DTC brand collects the following data:
+
+| Variable | In-House | 3PL |
+|---|---|---|
+| Fixed monthly cost (F) | $22,000 | $1,200 |
+| Per-order labor (v) | $4.25 | $5.80 |
+| Per-order storage (s) | $0.45 | $0.90 |
+| Per-order receiving (r) | $0.20 | $0.35 |
+| Per-order returns (ret) | $0.80 | $1.60 |
+
+### Calculating Q\*
+
+First, compute the numerator (fixed cost difference):
+
+```
+F_in − F_3 = $22,000 − $1,200 = $20,800
+```
+
+Next, compute the denominator (per-order cost difference, 3PL minus in-house):
+
+```
+(v_3 + s_3 + r_3 + ret_3) − (v_in + s_in + r_in + ret_in)
+= ($5.80 + $0.90 + $0.35 + $1.60) − ($4.25 + $0.45 + $0.20 + $0.80)
+= $8.65 − $5.70
+= $2.95
+```
+
+Finally:
+
+```
+Q* = $20,800 / $2.95 ≈ 7,051 orders/month
+```
+
+<Callout type="info">
+In this example the break-even point falls at roughly **7,051 orders per month**. Below that volume, the 3PL is more cost-effective. Above it, the in-house warehouse wins on a per-order basis. A business shipping 4,000 orders per month would pay approximately **$1,800 more per month** operating in-house than outsourcing — a clear signal to stay with (or move to) a 3PL.
+</Callout>
+
+### Sensitivity Check
+
+Small changes in per-order costs shift the break-even significantly. If the 3PL negotiates pick-and-pack down by $0.50/order, the denominator shrinks to $2.45 and Q\* jumps to roughly 8,490 orders/month. Always run at least three scenarios — optimistic, baseline, and pessimistic — before making a facility commitment.
+
+## Scenario Table: Break-Even Across Volume Bands
+
+| Monthly Volume Band | Likely Winner | Rationale |
+|---|---|---|
+| 0 – 2,000 orders | 3PL | Fixed overhead dominates; in-house cost per order is extremely high. |
+| 2,000 – 5,000 orders | 3PL (usually) | Most operators still cannot amortize lease and labor. Exception: very simple single-SKU operations. |
+| 5,000 – 10,000 orders | Depends on inputs | This is the contested zone. Run the model with your actual costs. |
+| 10,000 – 25,000 orders | In-house (often) | Fixed costs are well-amortized. 3PL per-order fees compound. |
+| 25,000+ orders | In-house or hybrid | At this scale, a hybrid model — in-house primary node plus a 3PL regional node — often outperforms either pure option. |
+
+## Strategic Uses of the Model
+
+### RFP Evaluation
+
+When comparing two or more 3PL proposals, plug each vendor's itemized rates into the formula. The vendor that pushes Q\* lower (meaning they remain cost-competitive at higher volumes) is offering a structurally better deal, even if their headline rate looks similar.
+
+### Negotiation Priority Identification
+
+The formula reveals which cost components have the most leverage. If the denominator is dominated by the storage differential, negotiating storage rates yields more savings than haggling over pick fees. Prioritize the largest variable-cost gap.
+
+### Hybrid Strategy Determination
+
+For brands with pronounced seasonality, the break-even model can be run separately for peak and off-peak months. If your peak volume exceeds Q\* but your off-peak volume does not, a hybrid approach — in-house baseline capacity plus 3PL overflow — may outperform either pure strategy.
+
+### Quarterly Reviews
+
+Costs drift. Carrier surcharges rise, lease renewals adjust rent, and 3PLs periodically restructure pricing tiers. Re-run the model quarterly with updated actuals to confirm that your fulfillment strategy still makes financial sense.
+
+## Common Pitfalls
+
+### Ignoring Transition Costs
+
+Moving from a 3PL to in-house (or vice versa) incurs one-time costs: lease deposits, WMS implementation, hiring, inventory transfer freight. Factor these into a payback-period calculation layered on top of the break-even model.
+
+### Using Blended 3PL Fees
+
+A single "per-order fulfillment fee" from a 3PL hides internal cost allocation. If you cannot decompose it into pick/pack, storage, receiving, and returns, your model will be unreliable. Push back during RFP and require itemized pricing.
+
+### Overlooking Returns
+
+Returns handling is expensive and varies dramatically between in-house and 3PL operations. Omitting it from the model can shift Q\* by 15–25%, especially in apparel and consumer electronics where return rates run 15–30%.
+
+### Assuming Static Volumes
+
+If your business is growing 10%+ month-over-month, the break-even point you calculate today may be irrelevant in six months. Model forward volumes, not just current state.
+
+## Putting It Into Practice
+
+1. **Collect itemized cost data** from your current operation and at least two 3PL proposals.
+2. **Populate the formula** with baseline values and compute Q\*.
+3. **Run sensitivity scenarios** by adjusting each variable ±15% to see which inputs matter most.
+4. **Map Q\* against your 12-month volume forecast** to determine how many months you would spend above or below the threshold.
+5. **Factor in transition costs** and compute a payback period if switching.
+6. **Revisit quarterly** with actual invoice and payroll data.
+
+The break-even model is not a one-time exercise. It is a recurring decision tool that should sit alongside your P&L review and inform every fulfillment strategy conversation.

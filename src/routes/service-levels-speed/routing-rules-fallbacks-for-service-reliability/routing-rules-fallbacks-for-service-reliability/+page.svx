@@ -1,0 +1,179 @@
+---
+title: "Routing Rules and Fallback Carriers: Protect Delivery During Disruptions"
+description: "How to design carrier routing rules with fallback logic that protects delivery performance during disruptions, including decision frameworks, implementation approaches, common pitfalls, and KPI tracking for failover operations."
+---
+
+<script>
+import Callout from '$lib/components/Callout.svelte'
+</script>
+
+<svelte:head>
+  <title>Routing Rules and Fallback Carriers: Protect Delivery During Disruptions</title>
+  <meta name="description" content="How to design carrier routing rules with fallback logic that protects delivery performance during disruptions, including decision frameworks, implementation approaches, common pitfalls, and KPI tracking for failover operations." />
+</svelte:head>
+
+## What Routing Rules Are and Why Fallbacks Matter
+
+A routing rule is conditional logic applied to carrier selection: *"If carrier A shows a service alert affecting zones X–Y, use carrier B for those shipments."* At its simplest, it is an if/then statement. At scale, routing rules form a decision tree that balances cost, speed, and reliability across every shipment your operation handles.
+
+Fallback carriers are the alternatives your routing rules invoke when the primary carrier cannot perform. Without pre-configured fallbacks, a carrier disruption — whether it is a regional weather event, a hub outage, a labor action, or a capacity constraint — forces your team into manual scrambling. Manual scrambling is slow, error-prone, and expensive.
+
+The goal is not to eliminate disruptions. They are inevitable. The goal is to reduce your **time-to-failover** from hours or days to minutes, with pre-validated alternatives that your team can execute confidently.
+
+<Callout type="info">
+Fallback carriers often increase per-shipment expense by **10–40%** compared to primary carrier rates. This premium is almost always less than the cost of failed deliveries: customer service contacts, reshipments, refunds, and long-term churn. The math favors preparedness.
+</Callout>
+
+## Three Essential Components of a Routing Rule
+
+Every effective routing rule contains three components, regardless of whether it is implemented in a TMS, a WMS, or a spreadsheet:
+
+### 1. Signals (Trigger Conditions)
+
+Signals are the inputs that tell your system — or your team — that a routing change is needed.
+
+- **Real-time carrier service alerts:** Carrier-published advisories for weather, hub closures, capacity restrictions, or service suspensions. Most major carriers provide these via API, email, or portal.
+- **KPI drops:** Your own performance data showing degradation — on-time delivery falling below threshold, pickup failures increasing, tracking scan gaps widening.
+- **External intelligence:** Weather forecasts, news reports of port congestion or labor actions, social media signals from affected regions.
+- **Volume-based triggers:** When your daily volume to a specific carrier or lane exceeds the capacity you have committed, triggering overflow routing.
+
+### 2. Decision Logic (Evaluation Criteria)
+
+Decision logic determines what action to take once a signal is received. It answers: *Given this disruption, what is the best alternative?*
+
+- **Cost comparison:** What does the fallback carrier charge for the same lane and service level?
+- **Service level mapping:** Does the fallback carrier offer an equivalent service, or will transit times increase?
+- **Capacity availability:** Can the fallback carrier absorb the redirected volume on short notice?
+- **Operational compatibility:** Does the fallback carrier's pickup schedule, label format, and manifest process work with your current operations?
+
+### 3. Execution (Operational Mechanics)
+
+Execution is the operational work required to actually route shipments to the fallback carrier:
+
+- **Alternate carrier accounts** must be active, credentialed, and integrated before a disruption occurs.
+- **Label templates** for fallback carriers must be configured and tested on your printers.
+- **Pickup scheduling** with fallback carriers must be arranged or pre-scheduled.
+- **Customer communication templates** should be ready for scenarios where transit times will change.
+
+## Implementation Approaches
+
+### Fully Automated
+
+The routing engine monitors signals, evaluates decision logic, and reroutes shipments without human intervention. Best for operations shipping 1,000+ packages per day where manual response time is too slow.
+
+**Requirements:**
+- Carrier API integrations for all primary and fallback carriers
+- Real-time signal ingestion (carrier alerts, performance KPIs)
+- Pre-configured decision rules with cost thresholds and service level mappings
+- Automated label generation for all carrier options
+- Alerting to notify operations teams of automated reroutes
+
+**Advantages:** Fastest time-to-failover (seconds to minutes). Consistent execution. No dependency on individual team members being available.
+
+**Risks:** Requires thorough rule configuration. Poorly designed automated rules can reroute thousands of shipments to an expensive carrier unnecessarily. Requires monitoring of the automation itself.
+
+### Semi-Automated
+
+The system detects signals and recommends a routing change. A human reviews and approves the recommendation before execution. Best for operations shipping 200–1,000 packages per day.
+
+**Requirements:**
+- Signal detection (automated or monitored dashboards)
+- Decision support tool that shows cost and service impact of switching
+- One-click or batch-approval process for executing the switch
+- Fallback carrier integrations pre-configured and tested
+
+**Advantages:** Human judgment on ambiguous situations. Lower risk of unnecessary rerouting. Easier to implement than full automation.
+
+**Risks:** Dependent on a qualified person being available to approve. Slower time-to-failover (15–60 minutes typical).
+
+### Manual
+
+The team monitors carrier performance, identifies disruptions, and manually reconfigures routing. Appropriate for operations shipping fewer than 200 packages per day.
+
+**Requirements:**
+- Documented procedures for each disruption scenario
+- Fallback carrier account credentials accessible to the team
+- Printed or readily available fallback label stock
+- A call tree or escalation process for off-hours disruptions
+
+**Advantages:** Lowest implementation cost. Maximum flexibility for unusual situations.
+
+**Risks:** Slowest time-to-failover (hours to days). Highly dependent on institutional knowledge. Error-prone under pressure.
+
+## The Decision Framework
+
+When a disruption occurs, follow this six-step process — whether automated or manual:
+
+### Decision Framework Table
+
+| Step | Action | Key Questions | Output |
+|---|---|---|---|
+| **1. Detect** | Identify that a disruption is occurring or imminent | What signal triggered the alert? Is it confirmed or speculative? What is the affected scope (zones, service levels, time window)? | Confirmed disruption with defined scope |
+| **2. Assess Impact** | Quantify the shipments affected | How many shipments are in the affected lanes today and tomorrow? What SLA commitments are at risk? What is the revenue value of affected orders? | Impact assessment: shipment count, SLA risk, revenue exposure |
+| **3. Consider Costs** | Evaluate fallback options against the cost of inaction | What does the fallback carrier charge for these lanes? What is the total incremental cost of rerouting? What is the cost of SLA failures if you do not reroute (refunds, reships, churn)? | Cost-benefit comparison: reroute cost vs. failure cost |
+| **4. Choose Action** | Decide whether to reroute, hold, or accept risk | Does the fallback cost justify the SLA protection? Is the disruption likely to resolve before it impacts deliveries? Are there partial measures (reroute only expedited, hold economy)? | Decision: reroute all, reroute partial, hold, or accept risk |
+| **5. Execute** | Implement the chosen action | Switch routing rules or manually reroute affected shipments. Notify the fallback carrier of incoming volume. Update customer-facing delivery estimates if transit times change. | Shipments rerouted; carriers notified; customers informed |
+| **6. Reconcile** | Post-disruption review and cost accounting | What was the actual incremental cost? Did the fallback carrier perform as expected? Were SLAs protected? What should change in the routing rules for next time? | Cost report; performance review; rule updates |
+
+<Callout type="warning">
+The most common failure in disruption response is getting stuck between Step 2 and Step 4 — spending too long assessing and deliberating while shipments pile up. Set a maximum decision time (e.g., 30 minutes for semi-automated, 2 hours for manual) and default to rerouting if a decision has not been made by the deadline.
+</Callout>
+
+## Common Pitfalls
+
+### 1. Overlooking Fallback Cost-Benefit Analysis
+
+Teams configure fallback carriers but never calculate the actual cost difference. When a disruption hits and the fallback is activated, finance discovers that the alternate carrier costs 35% more — and the debate about whether to reroute delays the response.
+
+**Fix:** Pre-calculate the cost differential for your top 10 lanes by volume. Document the threshold at which rerouting is justified (e.g., "Reroute if expected SLA failure rate exceeds 15% or if affected revenue exceeds $50,000/day").
+
+### 2. Reacting Too Late
+
+Waiting for confirmed delivery failures before activating fallbacks means the damage is already done. By the time packages are late, customers have already had a negative experience.
+
+**Fix:** Trigger on leading indicators — carrier alerts, pickup failures, tracking scan delays — not lagging indicators like delivery exceptions.
+
+### 3. Assuming One Fallback Works Across All Lanes
+
+A single fallback carrier rarely provides equivalent coverage for all the lanes your primary carrier serves. Regional carriers may cover some zones but not others. Express alternatives may not offer ground service.
+
+**Fix:** Map fallback coverage lane by lane. Identify gaps where no suitable fallback exists and develop a plan for those lanes (e.g., hold and communicate, or use a third option).
+
+### 4. Ignoring Operational Differences Between Carriers
+
+Switching from Carrier A to Carrier B is not just a label change. Pickup times differ. Label formats differ. Manifest requirements differ. Package restrictions differ. If your operations team has never processed a shipment with the fallback carrier, the first time should not be during a crisis.
+
+**Fix:** Run a live test with every fallback carrier at least quarterly. Process 10–50 real shipments through each alternative to validate the end-to-end workflow.
+
+### 5. Failing to Test Procedures
+
+Written procedures that have never been executed under pressure are unreliable. People forget steps, systems have unexpected behaviors, and credentials expire.
+
+**Fix:** Conduct a tabletop exercise or live drill for your top 3 disruption scenarios at least twice per year. Time the response and identify bottlenecks.
+
+## KPI Tracking for Routing and Fallback Operations
+
+### KPI Tracking Table
+
+| KPI | Definition | Target | Measurement Frequency |
+|---|---|---|---|
+| **On-time delivery by lane** | Percentage of shipments delivered within the committed transit time, segmented by origin-destination lane | >95% for standard; >98% for expedited | Daily |
+| **Pickup success rate** | Percentage of scheduled carrier pickups that occur as planned | >99% | Daily |
+| **Manual override frequency** | Percentage of shipments where a human overrides automated routing decisions | Under 5% of total shipments | Weekly |
+| **Fallback cost delta** | Average incremental cost per shipment when using a fallback carrier vs. primary | Track actuals; target under 25% premium | Per disruption event |
+| **Time-to-failover** | Elapsed time from disruption detection to first shipment routed via fallback | Under 15 min (automated); under 60 min (semi-auto); under 4 hrs (manual) | Per disruption event |
+| **Fallback carrier SLA adherence** | On-time delivery performance of the fallback carrier during disruption periods | >90% | Per disruption event |
+| **Disruption frequency by carrier** | Number of disruption events per carrier per quarter | Track trend; no fixed target | Quarterly |
+
+## Building Resilience Over Time
+
+Routing rules and fallback procedures are not set-and-forget configurations. They require ongoing refinement:
+
+- **After every disruption event**, conduct a brief retrospective (30–60 minutes). What worked? What was slow? What cost more than expected?
+- **Quarterly**, review your fallback carrier coverage map. Have your shipping lanes changed? Have fallback carrier capabilities or rates changed?
+- **Annually**, renegotiate fallback carrier rates. Even if fallback carriers are used infrequently, having current rates ensures your cost-benefit analysis is accurate.
+- **Continuously**, monitor carrier performance KPIs. The best signal that a disruption is coming is a gradual degradation in carrier metrics — not a sudden alert.
+
+<Callout type="info">
+The operations that handle disruptions most effectively are not the ones with the most sophisticated technology. They are the ones that have practiced their response, pre-calculated their costs, and empowered their teams to make fast decisions within pre-approved parameters.
+</Callout>

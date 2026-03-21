@@ -1,0 +1,169 @@
+---
+title: "Capacity Planning for Growth: When to Outsource, Automate, or Add a Node"
+description: "A diagnostic framework for shipping operations to determine whether outsourcing, automation, or adding a fulfillment node is the right response to volume growth, including KPI benchmarks, decision matrices, and common misdiagnoses."
+---
+
+<script>
+import Callout from '$lib/components/Callout.svelte'
+</script>
+
+<svelte:head>
+  <title>Capacity Planning for Growth: When to Outsource, Automate, or Add a Node</title>
+  <meta name="description" content="A diagnostic framework for shipping operations to determine whether outsourcing, automation, or adding a fulfillment node is the right response to volume growth, including KPI benchmarks, decision matrices, and common misdiagnoses." />
+</svelte:head>
+
+## The Capacity Planning Problem
+
+Growing order volume is a good problem, but it surfaces capacity constraints fast. The wrong response — automating when you should outsource, or adding a warehouse when you should automate — locks in cost structures that are difficult to reverse. This guide provides a structured approach to diagnosing where you are, deciding what to do next, and avoiding the most common mistakes.
+
+## Diagnostic KPIs: Measure Before You Decide
+
+Before committing capital or signing contracts, establish a 3–6 month baseline on these operational metrics. Without data, every capacity decision is a guess.
+
+### Throughput Metrics
+
+| KPI | Definition | Benchmark Range | Red Flag |
+|---|---|---|---|
+| Orders per hour per picker | Total lines picked ÷ picker-hours worked | 40 – 200 lines/hour | Below 40 with trained staff suggests layout or process issues, not a capacity shortfall. |
+| Pack-station throughput | Parcels sealed and labeled per station per hour | 60 – 200 parcels/hour | Below 60 indicates station ergonomics, label printer delays, or excessive SKU complexity. |
+| Dock utilization | Hours dock doors are actively loading/unloading ÷ available dock-hours | 60% – 85% | Above 85% signals scheduling bottlenecks; below 40% suggests over-provisioned space. |
+| Overtime percentage | Overtime hours ÷ total labor hours | 5% – 12% | Sustained overtime above 15% means baseline staffing is insufficient for current volume. |
+
+### Quality Metrics
+
+| KPI | Definition | Benchmark Range | Red Flag |
+|---|---|---|---|
+| Order accuracy rate | Correct orders ÷ total orders shipped | 99.5% – 99.9% | Below 99.5% often worsens under volume pressure and points to process gaps. |
+| On-time ship rate | Orders shipped by cutoff ÷ total orders due | 97% – 99.5% | Declining on-time rates are the earliest signal of capacity strain. |
+| Returns due to fulfillment error | Fulfillment-caused returns ÷ total shipments | &lt; 0.5% | Rising error-driven returns are expensive and mask capacity issues as quality issues. |
+
+<Callout type="info">
+**Measure first, then decide.** Collect 3–6 months of baseline data across these KPIs before committing to any capacity expansion. Short-term spikes (holiday, promotions) look different from sustained growth trends, and the right intervention depends on which pattern you are seeing.
+</Callout>
+
+## The Decision Matrix
+
+Once you have diagnostic data, use the following matrix to match your situation to the appropriate intervention.
+
+| Volume Band (orders/month) | Growth Pattern | Key Characteristics | Recommended Approach |
+|---|---|---|---|
+| 0 – 5,000 | Unpredictable or seasonal | Low fixed-cost tolerance, limited warehouse staff, wide demand variance | **Outsource to a 3PL.** Variable cost structure absorbs demand swings without capital commitment. |
+| 0 – 5,000 | Steady but slow | Simple SKU catalog, low return rate, stable demand | **Stay in-house (small facility).** Overhead is manageable and control is retained. |
+| 5,000 – 8,000 | Accelerating | Outgrowing garage/small warehouse, overtime climbing, accuracy slipping | **Outsource or prepare to add space.** Evaluate 3PL proposals against a small dedicated facility. |
+| 8,000 – 20,000 | Steady growth, multi-region demand | Carrier zone costs rising, transit times lengthening for distant customers | **Add a fulfillment node.** A second location closer to demand concentration cuts zones and transit days. |
+| 8,000 – 20,000 | Highly seasonal (3x+ peak-to-trough) | Peak labor hard to hire, space underutilized off-peak | **Hybrid: in-house base + 3PL overflow.** Maintain core capacity and route peak excess to a 3PL. |
+| 20,000+ | Stable, high-volume | Consistent SKU mix, predictable order profiles, high labor cost share | **Automate.** Conveyor sortation, auto-boxing, or goods-to-person systems reduce per-unit labor cost. |
+| 20,000+ | Rapid expansion, new markets | Geographic expansion, multi-channel growth | **Add nodes + selective automation.** New locations for coverage, automation at the highest-volume hub. |
+
+## Deep Dive: Each Intervention
+
+### Outsourcing to a 3PL
+
+**When it fits:** You are below 5,000 orders/month, volume is unpredictable, or you lack the operational team to run a warehouse. Also appropriate as an overflow valve for seasonal peaks at any volume.
+
+**Key considerations:**
+- Request itemized pricing (pick, pack, storage, receiving, returns) rather than blended per-order fees.
+- Negotiate volume-tier discounts that activate automatically as you grow.
+- Define SLAs for ship-by-cutoff compliance (target 98%+), order accuracy (99.7%+), and inventory accuracy (99.5%+).
+- Plan an exit path. Include data export rights and a 90-day transition clause in every 3PL contract.
+
+### Automating
+
+**When it fits:** You are processing 20,000+ orders per month from a single location with a stable, predictable SKU mix. Labor is your largest variable cost, and throughput per picker has plateaued despite process optimization.
+
+**Levels of automation:**
+
+| Level | Examples | Typical Investment | Payback Period |
+|---|---|---|---|
+| Light | Barcode-directed picking, label auto-apply, conveyor to pack stations | $20,000 – $80,000 | 6 – 12 months |
+| Medium | Conveyor sortation, auto-boxing for top SKUs, zone-based pick paths | $100,000 – $500,000 | 12 – 24 months |
+| Heavy | Goods-to-person robotics (AMRs), automated storage and retrieval (AS/RS) | $500,000 – $5,000,000+ | 24 – 48 months |
+
+<Callout type="warning">
+**Do not automate a broken process.** If your order accuracy is below 99.5% or your pick paths are unoptimized, automation will accelerate errors, not eliminate them. Fix process and layout first, then automate the stabilized workflow.
+</Callout>
+
+### Adding a Fulfillment Node
+
+**When it fits:** You are shipping 8,000–20,000+ orders per month and a significant share of parcels travel through zones 5–8. Adding a location closer to demand reduces carrier zone charges, shortens transit times, and provides geographic redundancy.
+
+**Site selection factors:**
+- Proximity to customer density clusters (analyze shipping data by destination ZIP).
+- Carrier rate favorability — some regions have lower base rates or better zone coverage.
+- Labor market availability and wage rates.
+- Lease cost per square foot relative to throughput requirements.
+
+**Inventory implications:**
+- Split inventory increases safety stock requirements. Plan for 20–40% more total inventory versus a single-node model until demand signals stabilize.
+- Implement a distributed order management (DOM) system to route orders to the optimal node based on inventory availability, proximity, and cost.
+
+## Implementation Methodology
+
+Regardless of which path you choose, follow a disciplined implementation sequence.
+
+### Step 1: Measurement (3–6 Months)
+
+Collect baseline KPIs. Identify whether the constraint is labor throughput, space, geography, or demand variability. Do not skip this step — gut-feel capacity decisions are the most common source of regret.
+
+### Step 2: Pilot Testing (4–8 Weeks)
+
+- **Outsourcing pilot:** Route a subset of SKUs or a geographic region to a 3PL candidate. Compare cost, speed, and accuracy against your in-house baseline.
+- **Automation pilot:** Deploy the lightest viable automation (e.g., conveyor from pick to pack, or auto-label application) and measure throughput improvement.
+- **Node pilot:** Use a 3PL in the target region as a temporary second node to validate zone savings before committing to a lease.
+
+### Step 3: TCO Modeling (3-Year Horizon)
+
+Build a total cost of ownership model covering:
+
+- Capital expenditure (equipment, lease deposits, build-out)
+- Operating expenditure (labor, rent, utilities, maintenance, software)
+- Transition costs (inventory transfer, system integration, parallel-run periods)
+- Opportunity cost of management attention
+
+Model three scenarios: conservative growth, expected growth, and aggressive growth. The right decision should hold across at least two of the three.
+
+### Step 4: Define Clear SLAs
+
+Whether you are outsourcing, automating, or expanding, establish measurable success criteria:
+
+- Ship-by-cutoff compliance: ≥ 98%
+- Order accuracy: ≥ 99.7%
+- Inventory accuracy: ≥ 99.5%
+- Cost per shipped unit: target reduction of 8–15% within 12 months
+- Throughput per labor-hour: target improvement of 15–30% within 6 months (automation)
+
+## Common Misdiagnoses
+
+Understanding what is **not** a capacity problem saves you from expensive wrong turns.
+
+### Carrier Fuel Surcharges Mistaken for Automation Need
+
+Rising per-shipment costs driven by carrier fuel surcharges or general rate increases (GRI) will not be solved by warehouse automation. If your cost-per-unit is climbing but throughput KPIs are stable, the issue is carrier pricing, not fulfillment capacity. The correct response is carrier negotiation, mode optimization, or zone reduction — not a conveyor system.
+
+### Late Deliveries Attributed to Fulfillment When Carrier Pickup Reliability Is the Issue
+
+If orders are leaving the dock on time but arriving late, the problem is in the carrier network, not your warehouse. Check carrier pickup scan compliance and in-transit performance before assuming you need faster fulfillment throughput. A capacity expansion will not fix a carrier that is missing pickup windows.
+
+### Quality Issues Misread as Capacity Constraints
+
+When order accuracy drops during volume increases, the instinct is to add capacity. But if the errors are concentrated in specific SKUs, pick zones, or shift periods, the root cause is usually process or training — not space or headcount. Investigate error patterns before scaling.
+
+### Seasonal Peaks Treated as Permanent Growth
+
+A 3x volume spike during a six-week holiday window does not justify a permanent facility expansion. Model peak versus baseline separately. Temporary labor, 3PL overflow, or extended operating hours are often more cost-effective than fixed capacity sized for peak.
+
+<Callout type="warning">
+**Audit your constraints before spending.** At least 30% of capacity expansion projects we see in practice are addressing the wrong bottleneck. Spend the time on diagnostic KPIs and root-cause analysis before committing capital.
+</Callout>
+
+## Quarterly Review Cadence
+
+Capacity planning is not a one-time exercise. Establish a quarterly review that covers:
+
+1. **KPI trend review** — Are throughput, accuracy, and cost-per-unit improving, stable, or deteriorating?
+2. **Volume forecast update** — Has the 12-month demand forecast changed materially?
+3. **Constraint identification** — What is the current binding constraint (labor, space, geography, technology)?
+4. **Intervention assessment** — Does the current capacity plan still align with the constraint, or has the situation shifted?
+5. **Financial validation** — Is the actual cost trajectory tracking to the TCO model?
+
+Document decisions and revisit assumptions. The best capacity plans are living documents, not slide decks filed after a single planning session.
