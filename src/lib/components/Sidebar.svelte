@@ -1,5 +1,6 @@
 <script>
 	import { page } from '$app/state';
+	import { base } from '$app/paths';
 	import { navigation } from '$lib/navigation.js';
 
 	let { open = false, onClose } = $props();
@@ -11,7 +12,7 @@
 	}
 
 	function isActive(href) {
-		return page.url.pathname === href;
+		return page.url.pathname === base + href;
 	}
 
 	function hasActiveChild(item) {
@@ -56,7 +57,7 @@
 						{#each section.children as child}
 							{#if child.href}
 								<a
-									href={child.href}
+									href="{base}{child.href}"
 									class="block py-1.5 transition-colors {isActive(child.href) ? 'text-blue-600 dark:text-blue-400 font-medium' : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'}"
 									onclick={onClose}
 								>
@@ -67,7 +68,7 @@
 									<span class="block py-1 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">{child.title}</span>
 									{#each child.children as leaf}
 										<a
-											href={leaf.href}
+											href="{base}{leaf.href}"
 											class="block py-1.5 pl-2 transition-colors {isActive(leaf.href) ? 'text-blue-600 dark:text-blue-400 font-medium' : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'}"
 											onclick={onClose}
 										>

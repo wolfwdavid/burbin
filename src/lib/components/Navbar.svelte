@@ -1,5 +1,6 @@
 <script>
 	import ThemeToggle from './ThemeToggle.svelte';
+	import { base } from '$app/paths';
 
 	let { onToggleSidebar } = $props();
 </script>
@@ -14,9 +15,9 @@
 			>
 				<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
 			</button>
-			<a href="/" class="flex items-center gap-2">
-				<img src="/branding/logo.svg" alt="Shipping Cost Optimization" class="h-8 dark:hidden" />
-				<img src="/branding/logo-dark.svg" alt="Shipping Cost Optimization" class="hidden h-8 dark:block" />
+			<a href="{base}/" class="flex items-center gap-2">
+				<img src="{base}/branding/logo.svg" alt="Shipping Cost Optimization" class="h-8 dark:hidden" />
+				<img src="{base}/branding/logo-dark.svg" alt="Shipping Cost Optimization" class="hidden h-8 dark:block" />
 			</a>
 		</div>
 		<ThemeToggle />

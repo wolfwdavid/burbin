@@ -1,5 +1,6 @@
 <script>
 	import JsonLd from '$lib/components/JsonLd.svelte';
+	import { base } from '$app/paths';
 
 	const sections = [
 		{
@@ -64,7 +65,7 @@
 <div class="grid gap-4 sm:grid-cols-2 not-prose">
 	{#each sections as section}
 		<a
-			href={section.href}
+			href="{base}{section.href}"
 			class="group block rounded-lg border border-gray-200 dark:border-gray-800 p-5 transition-colors hover:border-blue-500 dark:hover:border-blue-400 hover:bg-gray-50 dark:hover:bg-gray-900/50 no-underline"
 		>
 			<h3 class="font-semibold text-base mb-1 text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400">
