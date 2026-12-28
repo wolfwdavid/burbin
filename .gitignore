@@ -3,3 +3,9 @@ build/
 .svelte-kit/
 .env*
 *.tsbuildinfo
+
+# local planning notes
+.planning/
+CLAUDE.md
+.claude/
+tasks/*.md
